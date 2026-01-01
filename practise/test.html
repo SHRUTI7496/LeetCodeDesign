@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .btn {
+            font-size: 20px;
+        }
+
+        .btn2 {
+            font-size: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="btn">hello</button>
+    <script>
+        let multiply = function (a, b) {
+            return a * b;
+        }
+
+        let result = multiply(3, 4);
+        console.log(result);
+
+
+        function runTwice(multiply, a, b) {
+            multiply(a, b);
+            multiply(a, b);
+
+        }
+
+        runTwice(multiply, 2, 3);
+
+        let btn1 = document.querySelector(".btn");
+        btn1.addEventListener("click", function () {
+            setTimeout(() => btn1.classList.add("btn2"), 1000);
+
+        })
+
+        let arr = [1, 2, 3, 4, 5];
+        let sum = 0;
+        arr.forEach((num) => {
+            sum += num;
+            return sum;
+        }
+        );
+
+
+        console.log(sum);
+
+
+        let arr2 = [1, 2, 3, 4, 5];
+        let arr3 = [];
+
+        arr3 = arr2.map(num => num * num);
+        console.log(arr3);
+
+    </script>
+</body>
+
+</html>

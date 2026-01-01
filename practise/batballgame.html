@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bat Ball Stump</title>
+
+    <style>
+        .container {
+            margin: 200px;
+            padding: 5px;
+            ;
+        }
+    </style>
+</head>
+
+
+
+<body>
+    <div class="container">
+        <h2> Bat Ball Stump Game </h2>
+        <button onclick="generateComputerChoice();
+        let result =getResult('Bat',computerchoice);
+        showResult('Bat',computerchoice,result);"> Bat </button>
+        <button onclick="generateComputerChoice(); result =getResult('Ball',computerchoice);
+        showResult('Ball',computerchoice,result)"> Ball </button>
+        <button onclick="generateComputerChoice(); result =getResult('Stump',computerchoice);
+        showResult('Stump',computerchoice,result)"> Stump </button>
+        <button onclick="localStorage.clear();
+        resetScore();"> Reset </button>
+    </div>
+    <script>
+        let scorestr = localStorage.getItem('Score');
+        let score;
+
+        resetScore(scorestr);
+        let computerchoice;
+
+        function generateComputerChoice() {
+            let randomNumber = Math.random() * 3;
+
+            if (randomNumber < 1) {
+                computerchoice = "Bat";
+            } else if (randomNumber < 2) {
+                computerchoice = "Ball";
+            } else {
+                computerchoice = "Stump";
+            }
+        }
+
+
+        function resetScore(scorestr) {
+
+            score = scorestr ? JSON.parse(scorestr) : {
+                win: 0,
+                lost: 0,
+                tie: 0,
+
+
+            };
+        }
+        score.displayScore = function () {
+            return `Win: ${score.win}, Lost: ${score.lost}, Tie: ${score.tie}`;
+        }
+
+        function getResult(userMove, computerMove) {
+            if (userMove === computerMove) {
+                score.tie++;
+                return "It's a tie";
+            }
+
+            if (
+                (userMove === 'Bat' && computerMove === 'Ball') ||
+                (userMove === 'Ball' && computerMove === 'Stump') ||
+                (userMove === 'Stump' && computerMove === 'Bat')
+            ) {
+                score.win++;
+                return 'User won.';
+            } else {
+                score.lost++;
+                return 'Computer has won';
+            }
+        }
+
+        function showResult(userMove, computerMove, result) {
+            localStorage.setItem('Score', JSON.stringify(score));
+
+            alert(`You have chosen ${userMove}. 
+Computer choice is ${computerMove}
+
+${result}
+  ${score.displayScore()}`);
+        }
+
+
+
+    </script>
+
+</body>
+
+
+</html>

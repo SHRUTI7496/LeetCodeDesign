@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .btn {
+            height: 100px;
+            width: 100px;
+            color: black;
+
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="btn" onclick="click1()"></button>
+
+
+    <script>
+
+
+        let counter = JSON.parse(localStorage.getItem('Counter')) || 0;
+
+        document.querySelector(".btn").innerText = counter;
+        document.querySelector(".btn").style.backgroundColor =
+            counter % 2 === 0 ? "red" : "green";
+        /*************  ✨ Windsurf Command ⭐  *************/
+        /**
+         * Click handler for the counter button
+         * Increments the counter stored in local storage and updates the button text and color
+         *if the counter is even, sets the button color to red, otherwise sets it to green
+         */
+        /*******  e5e54972-ea2b-43cf-ad0b-890cdaaaf3aa  *******/
+        function click1() {
+
+            document.querySelector(".btn").innerText = ++counter;
+            localStorage.setItem('Counter', JSON.stringify(counter));
+
+            if (counter % 2 == 0) {
+                document.querySelector(".btn").style.backgroundColor = "red";
+
+
+            }
+            else {
+                document.querySelector(".btn").style.backgroundColor = "green";
+
+
+            }
+
+        }
+        // let name = "shruti"
+        // let time = new Date().getHours();
+        // if (time < 12) {
+        //     alert(`Good Morning ${name}`);
+        // } else if (time < 17) {
+        //     alert(`Good Day ${name}`);
+        // } else {
+        //     alert(`Good Evening ${name}`);
+        // }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/604ae83179.js" crossorigin="anonymous"></script>
+    <title>Javascript</title>
+
+    <style>
+        .outer {
+            width: 400px;
+            height: 700px;
+            border: 2px solid black;
+            margin: 100px;
+
+
+        }
+
+        .inner {
+            width: 350px;
+            height: 80px;
+            border: 2px solid black;
+            margin: 20px;
+
+
+        }
+
+        .btn {
+            width: 90px;
+            height: 70px;
+            margin: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="outer" id="outer">
+
+        <input class="inner" id="inner">
+        </input>
+
+        <div class="buttons">
+            <button class="btn" onclick="result = ''; document.querySelector('.inner').value = '';">C</button>
+            <button class="btn" onclick="result += '1';  document.querySelector('.inner').value = result;">1</button>
+            <button class="btn" onclick="result += '2';  document.querySelector('.inner').value = result;">2</button>
+            <button class="btn" onclick="result += '+';  document.querySelector('.inner').value = result;">+</button>
+            <button class="btn" onclick="result += '3';  document.querySelector('.inner').value = result;">3</button>
+            <button class="btn" onclick="result += '4';  document.querySelector('.inner').value = result;">4</button>
+            <button class="btn" onclick="result += '-';  document.querySelector('.inner').value = result;">-</button>
+            <button class="btn" onclick="result += '5';  document.querySelector('.inner').value = result;">5</button>
+            <button class="btn" onclick="result += '6';  document.querySelector('.inner').value = result;">6</button>
+            <button class="btn" onclick="result += '*';  document.querySelector('.inner').value = result;">*</button>
+            <button class="btn" onclick="result += '7';  document.querySelector('.inner').value = result;">7</button>
+            <button class="btn" onclick="result += '8';  document.querySelector('.inner').value = result;">8</button>
+            <button class="btn" onclick="result += '/';  document.querySelector('.inner').value = result;">/</button>
+            <button class="btn"
+                onclick="result = eval(result); document.querySelector('.inner').value = (result);">=</button>
+            <button class="btn" onclick="result += '9';  document.querySelector('.inner').value = result;">9</button>
+            <button class="btn" onclick="result += '0';  document.querySelector('.inner').value = result;">0</button>
+            <button class="btn" onclick="result += '.';  document.querySelector('.inner').value = result;">.</button>
+        </div>
+
+    </div>
+
+    <script>
+        let result = "";
+        document.querySelector('.inner').value = result;
+    </script>
+</body>
+
+</html>
